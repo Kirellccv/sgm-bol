@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - SGM BOL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="h-full bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <div id="sidebar" class="hidden lg:flex lg:flex-shrink-0">
+            <div class="flex flex-col w-64">
+                <div class="flex flex-col h-0 flex-1 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700">
+                    <!-- Logo -->
+                    <div class="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
+                        <div class="flex items-center flex-shrink-0 px-4">
+                            <div class="h-8 w-8 bg-gradient-to-r from-blue-600 to-orange-400 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-store text-white text-sm"></i>
+                            </div>
+                            <span class="ml-2 text-xl font-bold text-gray-900 dark:text-white">SGM BOL</span>
+                        </div>
+                        
+                        <!-- Navegación -->
+                        <nav class="mt-5 flex-1 px-2 space-y-1">
+                            <a href="dashboard.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-md">
+                                <i class="fas fa-tachometer-alt text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6"></i>
+                                Dashboard
+                            </a>
+                            <a href="inventario.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-md">
+                                <i class="fas fa-boxes text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6"></i>
+                                Inventario
+                            </a>
+                            <a href="ventas.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-md">
+                                <i class="fas fa-shopping-cart text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6"></i>
+                                Ventas
+                            </a>
+                            <a href="clientes.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-md">
+                                <i class="fas fa-users text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6"></i>
+                                Clientes
+                            </a>
+                            <a href="finanzas.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-md">
+                                <i class="fas fa-chart-line text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6"></i>
+                                Ingresos/Egresos
+                            </a>
+                            <a href="reportes.html" class="bg-blue-50 dark:bg-blue-900 text-blue-700 dark:text-blue-200 group flex items-center px-2 py-2 text-sm font-medium rounded-md">
+                                <i class="fas fa-chart-bar text-blue-500 dark:text-blue-400 mr-3 flex-shrink-0 h-6 w-6"></i>
+                                Reportes
+                            </a>
+                            <a href="usuarios.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-md">
+                                <i class="fas fa-user-cog text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6"></i>
+                                Usuarios
+                            </a>
+                            <a href="configuracion.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-md">
+                                <i class="fas fa-cog text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6"></i>
+                                Configuración
+                            </a>
+                        </nav>
+                    </div>
+                    
+                    <!-- Usuario y cerrar sesión -->
+                    <div class="flex-shrink-0 flex border-t border-gray-200 dark:border-gray-700 p-4">
+                        <div class="flex-shrink-0 w-full group block">
+                            <div class="flex items-center">
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-700 dark:text-gray-300">Juan Pérez</p>
+                                    <p class="text-xs font-medium text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-300">
+                                        <a href="perfil.html">Ver perfil</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <a href="login.html" class="text-xs font-medium text-red-600 dark:text-red-400 hover:text-red-500 dark:hover:text-red-300">
+                                    <i class="fas fa-sign-out-alt mr-1"></i>
+                                    Cerrar sesión
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="flex flex-col w-0 flex-1 overflow-hidden">
+            <!-- Navbar -->
+            <div class="relative z-10 flex-shrink-0 flex h-16 bg-white dark:bg-gray-800 shadow">
+                <button id="mobile-menu-button" class="px-4 border-r border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 lg:hidden">
+                    <span class="sr-only">Abrir sidebar</span>
+                    <i class="fas fa-bars h-6 w-6"></i>
+                </button>
+                
+                <div class="flex-1 px-4 flex justify-between">
+                    <div class="flex-1 flex">
+                        <div class="w-full flex md:ml-0">
+                            <div class="relative w-full text-gray-400 focus-within:text-gray-600 dark:focus-within:text-gray-300">
+                                <div class="absolute inset-y-0 left-0 flex items-center pointer-events-none">
+                                    <i class="fas fa-search h-5 w-5"></i>
+                                </div>
+                                <input id="search-field" class="block w-full h-full pl-8 pr-3 py-2 border-transparent text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:placeholder-gray-400 dark:focus:placeholder-gray-500 focus:ring-0 focus:border-transparent sm:text-sm bg-transparent" placeholder="Buscar reportes..." type="search">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ml-4 flex items-center md:ml-6">
+                        <!-- Toggle de tema -->
+                        <button id="theme-toggle" class="bg-white dark:bg-gray-800 p-1 rounded-full text-gray-400 dark:text-gray-300 hover:text-gray-500 dark:hover:text-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            <span class="sr-only">Cambiar tema</span>
+                            <i class="fas fa-sun h-6 w-6" id="sun-icon"></i>
+                            <i class="fas fa-moon h-6 w-6 hidden" id="moon-icon"></i>
+                        </button>
+
+                        <!-- Notificaciones -->
+                        <button class="ml-3 bg-white dark:bg-gray-800 p-1 rounded-full text-gray-400 dark:text-gray-300 hover:text-gray-500 dark:hover:text-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            <span class="sr-only">Ver notificaciones</span>
+                            <i class="fas fa-bell h-6 w-6"></i>
+                        </button>
+
+                        <!-- Perfil -->
+                        <div class="ml-3 relative">
+                            <div>
+                                <button class="max-w-xs bg-white dark:bg-gray-800 flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                    <span class="sr-only">Abrir menú de usuario</span>
+                                    <img class="h-8 w-8 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breadcrumb -->
+            <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3">
+                <nav class="flex" aria-label="Breadcrumb">
+                    <ol class="flex items-center space-x-4">
+                        <li>
+                            <div>
+                                <a href="dashboard.html" class="text-gray-400 dark:text-gray-500 hover:text-gray-500 dark:hover:text-gray-400">
+                                    <i class="fas fa-home h-5 w-5"></i>
+                                    <span class="sr-only">Inicio</span>
+                                </a>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="flex items-center">
+                                <i class="fas fa-chevron-right text-gray-400 dark:text-gray-500 h-5 w-5"></i>
+                                <span class="ml-4 text-sm font-medium text-gray-500 dark:text-gray-400">Reportes</span>
+                            </div>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+
+            <!-- Contenido principal -->
+            <main class="flex-1 relative overflow-y-auto focus:outline-none">
+                <div class="py-6">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+                        <!-- Título -->
+                        <div class="md:flex md:items-center md:justify-between">
+                            <div class="flex-1 min-w-0">
+                                <h2 class="text-2xl font-bold leading-7 text-gray-900 dark:text-white sm:text-3xl sm:truncate">
+                                    Generador de Reportes
+                                </h2>
+                            </div>
+                        </div>
+
+                        <!-- Formulario de configuración de reporte -->
+                        <div class="mt-8 bg-white dark:bg-gray-800 shadow rounded-lg p-6">
+                            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-6">
+                                Configurar Reporte
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                                <!-- Tipo de reporte -->
+                                <div>
+                                    <label for="tipo-reporte" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Tipo de reporte</label>
+                                    <select id="tipo-reporte" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md dark:bg-gray-700 dark:text-white">
+                                        <option>Seleccionar tipo</option>
+                                        <option>Inventario</option>
+                                        <option>Ventas</option>
+                                        <option>Finanzas</option>
+                                        <option>Clientes</option>
+                                        <option>Productos más vendidos</option>
+                                        <option>Análisis de rentabilidad</option>
+                                    </select>
+                                </div>
+
+                                <!-- Período -->
+                                <div>
+                                    <label for="periodo-reporte" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Período</label>
+                                    <select id="periodo-reporte" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md dark:bg-gray-700 dark:text-white">
+                                        <option>Seleccionar período</option>
+                                        <option>Hoy</option>
+                                        <option>Esta semana</option>
+                                        <option>Este mes</option>
+                                        <option>Últimos 3 meses</option>
+                                        <option>Últimos 6 meses</option>
+                                        <option>Este año</option>
+                                        <option>Personalizado</option>
+                                    </select>
+                                </div>
+
+                                <!-- Formato -->
+                                <div>
+                                    <label for="formato-reporte" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Formato de salida</label>
+                                    <select id="formato-reporte" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md dark:bg-gray-700 dark:text-white">
+                                        <option>PDF</option>
+                                        <option>Excel</option>
+                                        <option>CSV</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Fechas personalizadas (oculto por defecto) -->
+                            <div id="fechas-personalizadas" class="mt-6 hidden">
+                                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                    <div>
+                                        <label for="fecha-desde" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Fecha desde</label>
+                                        <input type="date" id="fecha-desde" class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-gray-700 dark:text-white">
+                                    </div>
+                                    <div>
+                                        <label for="fecha-hasta" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Fecha hasta</label>
+                                        <input type="date" id="fecha-hasta" class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-gray-700 dark:text-white">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Botones de acción -->
+                            <div class="mt-6 flex justify-end space-x-3">
+                                <button class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                    <i class="fas fa-eye mr-2"></i>
+                                    Vista previa
+                                </button>
+                                <button id="generar-reporte-btn" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:bg-cyan-600 dark:hover:bg-cyan-700">
+                                    <i class="fas fa-cog mr-2"></i>
+                                    Generar Reporte
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Vista previa del reporte -->
+                        <div id="vista-previa" class="mt-8 bg-white dark:bg-gray-800 shadow rounded-lg p-6 hidden">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                                    Vista Previa del Reporte
+                                </h3>
+                                <div class="flex space-x-2">
+                                    <button class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700">
+                                        <i class="fas fa-download mr-2"></i>
+                                        Descargar PDF
+                                    </button>
+                                    <button class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700">
+                                        <i class="fas fa-file-excel mr-2"></i>
+                                        Descargar Excel
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Contenido del reporte simulado -->
+                            <div class="space-y-6">
+                                <!-- Encabezado del reporte -->
+                                <div class="text-center border-b border-gray-200 dark:border-gray-700 pb-4">
+                                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">SGM BOL</h1>
+                                    <p class="text-gray-600 dark:text-gray-400">Sistema de Gestión para Tiendas de Abasto</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-500">Reporte de Ventas - Enero 2024</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-500">Generado el: 15 de enero de 2024</p>
+                                </div>
+
+                                <!-- Resumen ejecutivo -->
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="bg-blue-50 dark:bg-blue-900 p-4 rounded-lg">
+                                        <h4 class="font-medium text-blue-900 dark:text-blue-200">Total Ventas</h4>
+                                        <p class="text-2xl font-bold text-blue-600 dark:text-blue-300">Bs. 8,450.00</p>
+                                    </div>
+                                    <div class="bg-green-50 dark:bg-green-900 p-4 rounded-lg">
+                                        <h4 class="font-medium text-green-900 dark:text-green-200">Número de Ventas</h4>
+                                        <p class="text-2xl font-bold text-green-600 dark:text-green-300">156</p>
+                                    </div>
+                                    <div class="bg-purple-50 dark:bg-purple-900 p-4 rounded-lg">
+                                        <h4 class="font-medium text-purple-900 dark:text-purple-200">Promedio por Venta</h4>
+                                        <p class="text-2xl font-bold text-purple-600 dark:text-purple-300">Bs. 54.17</p>
+                                    </div>
+                                </div>
+
+                                <!-- Gráfico simulado -->
+                                <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                    <h4 class="font-medium text-gray-900 dark:text-white mb-4">Ventas por Día</h4>
+                                    <div class="h-48 flex items-end justify-between space-x-1">
+                                        <div class="flex flex-col items-center flex-1">
+                                            <div class="bg-blue-500 w-full rounded-t" style="height: 60%"></div>
+                                            <span class="text-xs text-gray-600 dark:text-gray-400 mt-2">1</span>
+                                        </div>
+                                        <div class="flex flex-col items-center flex-1">
+                                            <div class="bg-blue-500 w-full rounded-t" style="height: 80%"></div>
+                                            <span class="text-xs text-gray-600 dark:text-gray-400 mt-2">2</span>
+                                        </div>
+                                        <div class="flex flex-col items-center flex-1">
+                                            <div class="bg-blue-500 w-full rounded-t" style="height: 45%"></div>
+                                            <span class="text-xs text-gray-600 dark:text-gray-400 mt-2">3</span>
+                                        </div>
+                                        <div class="flex flex-col items-center flex-1">
+                                            <div class="bg-blue-500 w-full rounded-t" style="height: 90%"></div>
+                                            <span class="text-xs text-gray-600 dark:text-gray-400 mt-2">4</span>
+                                        </div>
+                                        <div class="flex flex-col items-center flex-1">
+                                            <div class="bg-blue-500 w-full rounded-t" style="height: 75%"></div>
+                                            <span class="text-xs text-gray-600 dark:text-gray-400 mt-2">5</span>
+                                        </div>
+                                        <div class="flex flex-col items-center flex-1">
+                                            <div class="bg-orange-500 w-full rounded-t" style="height: 100%"></div>
+                                            <span class="text-xs text-gray-600 dark:text-gray-400 mt-2">6</span>
+                                        </div>
+                                        <div class="flex flex-col items-center flex-1">
+                                            <div class="bg-orange-500 w-full rounded-t" style="height: 85%"></div>
+                                            <span class="text-xs text-gray-600 dark:text-gray-400 mt-2">7</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tabla de datos -->
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                        <thead class="bg-gray-50 dark:bg-gray-700">
+                                            <tr>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Fecha</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Cliente</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Productos</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">2024-01-15</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">María González</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">3</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">Bs. 125.50</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">2024-01-15</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">Carlos López</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">2</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">Bs. 43.50</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">2024-01-14</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">Ana Martínez</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">5</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">Bs. 89.75</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mensaje de éxito -->
+                        <div id="mensaje-exito" class="mt-8 hidden bg-green-50 dark:bg-green-900 border border-green-200 dark:border-green-700 rounded-md p-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-check-circle text-green-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <h3 class="text-sm font-medium text-green-800 dark:text-green-200">
+                                        Reporte generado exitosamente
+                                    </h3>
+                                    <div class="mt-2 text-sm text-green-700 dark:text-green-300">
+                                        <p>El reporte ha sido generado y está listo para descargar.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reportes recientes -->
+                        <div class="mt-8 bg-white dark:bg-gray-800 shadow rounded-lg">
+                            <div class="px-4 py-5 sm:p-6">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white mb-4">
+                                    Reportes Recientes
+                                </h3>
+                                
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                            <div>
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">Reporte de Ventas - Enero 2024</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">Generado hace 2 horas</p>
+                                            </div>
+                                        </div>
+                                        <button class="text-blue-600 hover:text-blue-800 dark:text-cyan-400 dark:hover:text-cyan-300">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-file-excel text-green-500 mr-3"></i>
+                                            <div>
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">Inventario - Diciembre 2023</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">Generado hace 1 día</p>
+                                            </div>
+                                        </div>
+                                        <button class="text-blue-600 hover:text-blue-800 dark:text-cyan-400 dark:hover:text-cyan-300">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                            <div>
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">Análisis Financiero - Q4 2023</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">Generado hace 3 días</p>
+                                            </div>
+                                        </div>
+                                        <button class="text-blue-600 hover:text-blue-800 dark:text-cyan-400 dark:hover:text-cyan-300">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile sidebar overlay -->
+    <div id="mobile-sidebar-overlay" class="fixed inset-0 flex z-40 lg:hidden hidden">
+        <div class="fixed inset-0 bg-gray-600 bg-opacity-75" id="mobile-sidebar-backdrop"></div>
+        <div class="relative flex-1 flex flex-col max-w-xs w-full bg-white dark:bg-gray-800">
+            <div class="absolute top-0 right-0 -mr-12 pt-2">
+                <button id="mobile-sidebar-close" class="ml-1 flex items-center justify-center h-10 w-10 rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                    <span class="sr-only">Cerrar sidebar</span>
+                    <i class="fas fa-times text-white h-6 w-6"></i>
+                </button>
+            </div>
+            <!-- Mobile sidebar content (same as desktop) -->
+            <div class="flex-1 h-0 pt-5 pb-4 overflow-y-auto">
+                <div class="flex-shrink-0 flex items-center px-4">
+                    <div class="h-8 w-8 bg-gradient-to-r from-blue-600 to-orange-400 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-white text-sm"></i>
+                    </div>
+                    <span class="ml-2 text-xl font-bold text-gray-900 dark:text-white">SGM BOL</span>
+                </div>
+                <nav class="mt-5 px-2 space-y-1">
+                    <a href="dashboard.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md">
+                        <i class="fas fa-tachometer-alt text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6"></i>
+                        Dashboard
+                    </a>
+                    <a href="inventario.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md">
+                        <i class="fas fa-boxes text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6"></i>
+                        Inventario
+                    </a>
+                    <a href="ventas.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md">
+                        <i class="fas fa-shopping-cart text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6"></i>
+                        Ventas
+                    </a>
+                    <a href="clientes.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md">
+                        <i class="fas fa-users text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6"></i>
+                        Clientes
+                    </a>
+                    <a href="finanzas.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md">
+                        <i class="fas fa-chart-line text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6"></i>
+                        Ingresos/Egresos
+                    </a>
+                    <a href="reportes.html" class="bg-blue-50 dark:bg-blue-900 text-blue-700 dark:text-blue-200 group flex items-center px-2 py-2 text-base font-medium rounded-md">
+                        <i class="fas fa-chart-bar text-blue-500 dark:text-blue-400 mr-4 flex-shrink-0 h-6 w-6"></i>
+                        Reportes
+                    </a>
+                    <a href="usuarios.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md">
+                        <i class="fas fa-user-cog text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6"></i>
+                        Usuarios
+                    </a>
+                    <a href="configuracion.html" class="text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-md">
+                        <i class="fas fa-cog text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6"></i>
+                        Configuración
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle de tema
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const html = document.documentElement;
+
+        // Verificar tema guardado
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+
+        if (isDark) {
+            html.classList.add('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDarkMode = html.classList.contains('dark');
+            
+            if (isDarkMode) {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Mobile sidebar
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileSidebarOverlay = document.getElementById('mobile-sidebar-overlay');
+        const mobileSidebarClose = document.getElementById('mobile-sidebar-close');
+        const mobileSidebarBackdrop = document.getElementById('mobile-sidebar-backdrop');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileSidebarOverlay.classList.remove('hidden');
+        });
+
+        mobileSidebarClose.addEventListener('click', () => {
+            mobileSidebarOverlay.classList.add('hidden');
+        });
+
+        mobileSidebarBackdrop.addEventListener('click', () => {
+            mobileSidebarOverlay.classList.add('hidden');
+        });
+
+        // Mostrar/ocultar fechas personalizadas
+        const periodoReporte = document.getElementById('periodo-reporte');
+        const fechasPersonalizadas = document.getElementById('fechas-personalizadas');
+
+        periodoReporte.addEventListener('change', () => {
+            if (periodoReporte.value === 'Personalizado') {
+                fechasPersonalizadas.classList.remove('hidden');
+            } else {
+                fechasPersonalizadas.classList.add('hidden');
+            }
+        });
+
+        // Generar reporte
+        const generarReporteBtn = document.getElementById('generar-reporte-btn');
+        const vistaPrevia = document.getElementById('vista-previa');
+        const mensajeExito = document.getElementById('mensaje-exito');
+
+        generarReporteBtn.addEventListener('click', () => {
+            // Mostrar vista previa
+            vistaPrevia.classList.remove('hidden');
+            
+            // Mostrar mensaje de éxito después de un delay
+            setTimeout(() => {
+                mensajeExito.classList.remove('hidden');
+                // Ocultar mensaje después de 5 segundos
+                setTimeout(() => {
+                    mensajeExito.classList.add('hidden');
+                }, 5000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGM BOL - Cargando</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .animate-spin-slow {
+            animation: spin 3s linear infinite;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .animate-fade-in-delay {
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
+    <div class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8 text-center">
+            <!-- Logo animado -->
+            <div class="mx-auto h-32 w-32 bg-gradient-to-r from-blue-600 to-orange-400 rounded-full flex items-center justify-center animate-pulse-slow">
+                <i class="fas fa-store text-white text-5xl animate-spin-slow"></i>
+            </div>
+            
+            <!-- Título -->
+            <div class="animate-fade-in">
+                <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                    SGM BOL
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-8">
+                    Sistema de Gestión para Tiendas de Abasto
+                </p>
+            </div>
+            
+            <!-- Barra de progreso -->
+            <div class="animate-fade-in-delay">
+                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div class="bg-gradient-to-r from-blue-600 to-orange-400 h-2 rounded-full animate-pulse" style="width: 0%; animation: loading 3s ease-in-out forwards;"></div>
+                </div>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Cargando sistema...</p>
+            </div>
+            
+            <!-- Indicadores de carga -->
+            <div class="animate-fade-in-delay">
+                <div class="flex justify-center space-x-2">
+                    <div class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
+                    <div class="w-2 h-2 bg-orange-400 rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+                    <div class="w-2 h-2 bg-blue-600 rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
+                </div>
+            </div>
+            
+            <!-- Información adicional -->
+            <div class="animate-fade-in-delay">
+                <div class="text-xs text-gray-500 dark:text-gray-400 space-y-1">
+                    <p>Inicializando módulos del sistema...</p>
+                    <p>Conectando con la base de datos...</p>
+                    <p>Cargando configuración...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes loading {
+            0% {
+                width: 0%;
+            }
+            25% {
+                width: 30%;
+            }
+            50% {
+                width: 60%;
+            }
+            75% {
+                width: 85%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+        // Redirigir después de 3 segundos
+        setTimeout(() => {
+            window.location.href = 'login.html';
+        }, 3000);
+        
+        // Toggle de tema (guardar preferencia)
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+
+        if (isDark) {
+            html.classList.add('dark');
+        }
+    </script>
+</body>
+</html>
